@@ -69,8 +69,15 @@ export default function Register() {
             return;
         }
 
-        if ('' === email) {
+        if (email.trim() === '') {
             setEmailError('Please enter an email');
+        return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+            setEmailError('Please enter a valid email address');
             return;
         }
 
@@ -104,6 +111,7 @@ export default function Register() {
                     <div className={'inputContainer'}>
                         <input
                             value={email}
+                            type='email'
                             placeholder="Enter email"
                             onChange={(ev) => setEmail(ev.target.value)}
                             className={'inputBox'}
