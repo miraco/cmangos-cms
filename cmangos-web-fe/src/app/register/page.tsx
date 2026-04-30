@@ -47,6 +47,7 @@ export default function Register() {
     const [password2, setPassword2] = useState('')
     const [usernameError, setUsernameError] = useState('')
     const [passwordError, setPasswordError] = useState('')
+    const [emailError, setEmailError] = useState('')
     const { registrationError, setRegistrationError, onRegisterClick } = RegisterQuery();
     const siteKey = env('NEXT_PUBLIC_RECAPTCHA_SITE_KEY')
 
@@ -68,7 +69,7 @@ export default function Register() {
         }
 
         if ('' === email) {
-            setPasswordError('Please enter an email');
+            setEmailError('Please enter an email');
             return;
         }
 
@@ -106,6 +107,7 @@ export default function Register() {
                             onChange={(ev) => setEmail(ev.target.value)}
                             className={'inputBox'}
                         />
+                        <label className="errorLabel">{emailError}</label>
                     </div>
                     <br />
                     <div className={'inputContainer'}>
