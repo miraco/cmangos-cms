@@ -101,6 +101,7 @@ export default function Register() {
                     <div className={'inputContainer'}>
                         <input
                             value={username}
+                            type='text'
                             placeholder="Enter username"
                             onChange={(ev) => setUsername(ev.target.value)}
                             className={'inputBox'}
