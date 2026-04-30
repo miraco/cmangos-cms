@@ -54,6 +54,12 @@ export default function Register() {
 
     const onButtonClick = async (e: any) => {
         e.preventDefault();
+
+        setUsernameError('');
+        setPasswordError('');
+        setEmailError('');
+        setMatchError('');
+
         if ('' === username) {
             setUsernameError('Please enter your username');
             return;
