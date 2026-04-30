@@ -48,6 +48,7 @@ export default function Register() {
     const [usernameError, setUsernameError] = useState('')
     const [passwordError, setPasswordError] = useState('')
     const [emailError, setEmailError] = useState('')
+    const [matchError, setMatchError] = useState('')
     const { registrationError, setRegistrationError, onRegisterClick } = RegisterQuery();
     const siteKey = env('NEXT_PUBLIC_RECAPTCHA_SITE_KEY')
 
@@ -64,7 +65,7 @@ export default function Register() {
         }
 
         if (password !== password2) {
-            setPasswordError('Passwords do not match');
+            setMatchError('Passwords do not match');
             return;
         }
 
@@ -118,6 +119,7 @@ export default function Register() {
                             onChange={(ev) => setPassword(ev.target.value)}
                             className={'inputBox'}
                         />
+                        <label className="errorLabel">{passwordError}</label>
                     </div>
                     <br />
                     <div className={'inputContainer'}>
@@ -128,7 +130,7 @@ export default function Register() {
                             onChange={(ev) => setPassword2(ev.target.value)}
                             className={'inputBox'}
                         />
-                        <label className="errorLabel">{passwordError}</label>
+                        <label className="errorLabel">{matchError}</label>
                     </div>
                     <br />
                     <div className={'inputContainer'}>
