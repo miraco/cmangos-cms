@@ -22,15 +22,15 @@ const RegisterQuery = () => {
         .then(async (response) => {
             if (response.status == 400) {
                 setRegistrationError('Account with that username already exists')
-                throw new Error('Failed to login');
+                throw new Error('Failed to register');
             }
             if (response.status == 401) {
                 setRegistrationError('Recaptcha failed')
-                throw new Error('Failed to login');
+                throw new Error('Failed to register');
             }
             if (response.status == 500) {
                 setRegistrationError('Server error')
-                throw new Error('Failed to login');
+                throw new Error('Failed to register');
             }
             router.push('/emailVerification')
         })
@@ -84,7 +84,7 @@ export default function Register() {
         <main>
             <div className={'mainContainer'}>
                 <div className={'titleContainer'}>
-                <div>Login</div>
+                <div>Register</div>
                 </div>
                 <form onSubmit={onButtonClick }>
                     <br />
