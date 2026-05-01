@@ -60,6 +60,11 @@ export default function Register() {
         setEmailError('');
         setMatchError('');
 
+        if (username.trim() === '') {
+            setUsernameError('Please enter your username');
+        return;
+        }
+
         if ('' === username) {
             setUsernameError('Please enter your username');
             return;
@@ -68,6 +73,11 @@ export default function Register() {
         if ('' === password) {
             setPasswordError('Please enter a password');
             return;
+        }
+
+        if (password.length < 8) {
+            setPasswordError('Password must be at least 8 characters')
+            return
         }
 
         if (password !== password2) {
